@@ -6,6 +6,7 @@ type CartItem = Product & { quantity: number };
 type CartContextType = {
   items: CartItem[];
   addToCart: (product: Product) => void;
+  removeFromCart: (id: number) => void;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -26,8 +27,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [...prev, { ...product, quantity: 1 }];
     });
   }
+  function removeFromCart(id: number) {
+    setItems((prev) => prev.filter((item) => item.id != id));
+  }
   return (
-    <CartContext.Provider value={{ items, addToCart }}>
+    <CartContext.Provider value={{ items, addToCart, removeFromCart }}>
       {children}
     </CartContext.Provider>
   );
