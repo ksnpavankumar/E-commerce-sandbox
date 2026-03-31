@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { useCart } from "../../store/CartContext";
+import { Link } from "react-router-dom";
 
 type Props = {
   children: ReactNode;
@@ -13,7 +14,17 @@ export default function MainLayout({ children }: Props) {
   return (
     <>
       <nav style={{ padding: 20, background: "#111", color: "#fff" }}>
-        E-Commerce | Cart ({totalItems})
+        <Link to="/" style={{ color: "#fff", marginRight: 20 }}>
+          Home
+        </Link>
+
+        <Link to="/products" style={{ color: "#fff", marginRight: 20 }}>
+          Products
+        </Link>
+
+        <Link to="/cart" style={{ color: "#fff" }}>
+          Cart ({totalItems})
+        </Link>
       </nav>
 
       <div style={{ padding: 20 }}>{children}</div>

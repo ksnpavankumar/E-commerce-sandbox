@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import MainLayout from "../../components/layout/MainLayout";
 import ProductListingPage from "../../pages/ProductListingPage";
+import CartPage from "../../pages/CartPage";
 
 function Home() {
   return <h1>Welcome to homePage</h1>;
@@ -20,6 +21,14 @@ export default function AppRouter() {
           element={
             <MainLayout>
               <ProductListingPage />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/cart"
+          element={
+            <MainLayout>
+              <CartPage />
             </MainLayout>
           }
         />
