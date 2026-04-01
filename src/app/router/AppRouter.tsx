@@ -12,6 +12,7 @@ function ProductsList() {
 }
 
 export default function AppRouter() {
+  console.log("app-router");
   return (
     <BrowserRouter>
       <Routes>

@@ -8,6 +8,7 @@ export default function ProductListingPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
 
+  console.log("product list page");
   useEffect(() => {
     async function load() {
       const data = await fetchProducts();

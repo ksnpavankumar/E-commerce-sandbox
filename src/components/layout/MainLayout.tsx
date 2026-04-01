@@ -8,7 +8,7 @@ type Props = {
 
 export default function MainLayout({ children }: Props) {
   const { items } = useCart();
-
+  console.log("Main layout ");
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (

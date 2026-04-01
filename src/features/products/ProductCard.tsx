@@ -7,6 +7,7 @@ type Props = {
 
 export default function ProductCard({ product }: Props) {
   const { addToCart } = useCart();
+  console.log("product card");
   return (
     <>
       <div style={cardStyle}>

@@ -1,8 +1,12 @@
 import { useCart } from "../store/CartContext";
 
 export default function CartPage() {
-  const { items,removeFromCart } = useCart();
+  console.log("cart page");
+  const { items, removeFromCart, increaseQty, decreaseQty } = useCart();
 
+  const totalPrice = items.reduce((sum, items) => {
+    return sum + items.price * items.quantity;
+  }, 0);
   if (items.length === 0) {
     return <h2>Your cart is empty</h2>;
   }
@@ -10,6 +14,7 @@ export default function CartPage() {
   return (
     <div>
       <h2>Cart Items</h2>
+      <h1>Total Price: {totalPrice}</h1>
 
       {items.map((item) => (
         <div key={item.id} style={itemStyle}>
@@ -19,7 +24,15 @@ export default function CartPage() {
             <h4>{item.title}</h4>
             <p>₹ {item.price}</p>
             <p>Quantity: {item.quantity}</p>
-            <button onClick={()=> removeFromCart(item.id)}>Remove</button>
+            <div>
+              <button onClick={() => decreaseQty(item.id)}>-</button>
+
+              <span style={{ margin: "0 10px" }}>{item.quantity}</span>
+
+              <button onClick={() => increaseQty(item)}>+</button>
+            </div>
+
+            <button onClick={() => removeFromCart(item.id)}>Remove</button>
           </div>
         </div>
       ))}
