@@ -4,6 +4,7 @@ import ProductListingPage from "../../pages/ProductListingPage";
 import CartPage from "../../pages/CartPage";
 
 function Home() {
+  console.log("home pae render");
   return <h1>Welcome to homePage</h1>;
 }
 
@@ -16,7 +17,14 @@ export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route
+          path="/"
+          element={
+            <MainLayout>
+              <Home />
+            </MainLayout>
+          }
+        />
         <Route
           path="/products"
           element={

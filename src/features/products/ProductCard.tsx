@@ -1,13 +1,16 @@
+import React, { useCallback } from "react";
 import { useCart } from "../../store/CartContext";
 import type { Product } from "./types";
 
 type Props = {
   product: Product;
+  onAdd: (product: Product) => void;
 };
 
-export default function ProductCard({ product }: Props) {
+function ProductCard({ product, onAdd }: Props) {
   const { addToCart } = useCart();
-  console.log("product card");
+  console.log("product card", product.id);
+
   return (
     <>
       <div style={cardStyle}>
@@ -19,13 +22,14 @@ export default function ProductCard({ product }: Props) {
 
         <p>⭐ {product.rating}</p>
 
-        <button style={buttonStyle} onClick={() => addToCart(product)}>
+        <button style={buttonStyle} onClick={() => onAdd(product)}>
           Add to Cart
         </button>
       </div>
     </>
   );
 }
+export default React.memo(ProductCard);
 
 const cardStyle: React.CSSProperties = {
   border: "1px solid #ddd",

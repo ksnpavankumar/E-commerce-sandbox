@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useMemo } from "react";
 import { useCart } from "../../store/CartContext";
 import { Link } from "react-router-dom";
 
@@ -9,7 +9,11 @@ type Props = {
 export default function MainLayout({ children }: Props) {
   const { items } = useCart();
   console.log("Main layout ");
-  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+
+  const totalItems = useMemo(() => {
+    return items.reduce((sum, item) => sum + item.quantity, 0);
+  }, items);
+  // const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <>

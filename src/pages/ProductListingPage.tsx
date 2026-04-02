@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Product } from "../features/products/types";
 import { fetchProducts } from "../services/ProductService";
 import ProductCard from "../features/products/ProductCard";
+import { useCart } from "../store/CartContext";
 
 export default function ProductListingPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+
+  const { addToCart } = useCart();
 
   console.log("product list page");
   useEffect(() => {
@@ -17,6 +20,13 @@ export default function ProductListingPage() {
     }
     load();
   }, []);
+
+  const handleAddToCart = useCallback(
+    (product: Product) => {
+      addToCart(product);
+    },
+    [addToCart]
+  );
 
   const filteredProducts =
     search.trim() === ""
@@ -40,7 +50,9 @@ export default function ProductListingPage() {
         {filteredProducts.length === 0 ? (
           <h2>No products found</h2>
         ) : (
-          filteredProducts.map((p) => <ProductCard key={p.id} product={p} />)
+          filteredProducts.map((p) => (
+            <ProductCard key={p.id} product={p} onAdd={handleAddToCart} />
+          ))
         )}
       </div>
     </>
